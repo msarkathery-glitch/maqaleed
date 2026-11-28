@@ -1,749 +1,452 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>جلسة عصف ذهني: مَقاليد | مشروع عَقْل — هاكاثون شراع</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome CDN for Arabic icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Google Fonts: Cairo & Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            tajawal: ['Tajawal', 'sans-serif'],
-            cairo: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              gold: '#f59e0b',
-              amber: '#d97706',
-              dark: '#030712',
-              card: '#0f172a',
-              border: '#1e293b',
-              glow: 'rgba(245, 158, 11, 0.15)'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background-color: #030712;
-      color: #f8fafc;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4, h5 {
-      font-family: 'Cairo', sans-serif;
-    }
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .glass-gold {
-      background: rgba(245, 158, 11, 0.06);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-    }
-    .glow-accent {
-      box-shadow: 0 0 40px -10px rgba(245, 158, 11, 0.2);
-    }
-    .slide-transition {
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    /* Touch friendly active feedback */
-    button:active {
-      transform: scale(0.97);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#232a38">
+  <meta name="description" content="مقاليد، رحلة عربية من ثماني خطوات لتعلّم حلقة التكرار.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>مَقاليد | MAQALID</title>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/ai-methods.js" defer></script>
+  <script src="./js/visual-stage.js" defer></script>
+  <script src="./js/cpp-runner.js" defer></script>
+  <script src="./js/dashboard.js" defer></script>
+  <script src="./js/classroom.js" defer></script>
+  <link rel="stylesheet" href="./css/learning-ux.css">
+  <script src="./js/learning-ux.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col justify-between select-none">
-
-  <!-- Ambient Glow Effects -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px]"></div>
-    <div class="absolute top-1/2 -left-32 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px]"></div>
-    <div class="absolute -bottom-32 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px]"></div>
+<body data-step="0">
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="dune" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ba7955"/><stop offset="1" stop-color="#46313a"/></linearGradient>
+      <linearGradient id="tent-shade" x2="1" y2="1"><stop stop-color="#50383b"/><stop offset="1" stop-color="#211e29"/></linearGradient>
+      <pattern id="weave" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 6 0l6 6-6 6Zm12 0 6-6 6 6-6 6Z" fill="none" stroke="#dfbf94" stroke-width="1"/><path d="M6 4l2 2-2 2-2-2Zm12 0 2 2-2 2-2-2Z" fill="#d58a86"/></pattern>
+      <symbol id="mark" viewBox="0 0 48 48"><path d="M24 2 46 24 24 46 2 24Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M24 9 39 24 24 39 9 24Z" fill="none" stroke="currentColor" opacity=".48"/><path d="M24 13c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z" fill="currentColor"/><circle cx="24" cy="24" r="2" fill="#322936"/></symbol>
+      <symbol id="art-0" viewBox="0 0 900 420">
+        <path d="M0 290Q143 222 258 265T491 266Q687 240 900 291V420H0Z" fill="#6d494a" opacity=".42"/>
+        <path d="M0 320q158-71 287-14t299-7q122-27 314 18v103H0Z" fill="url(#dune)" opacity=".68"/>
+        <path d="M0 368q177-48 301-23t329 5q148-35 270-6v76H0Z" fill="#302731"/>
+        <path d="M0 392q133-22 242-10t217 1m95 13q159-32 346-21" fill="none" stroke="#b57d69" stroke-opacity=".52"/>
+        <g fill="#f1cd9c"><circle cx="142" cy="115" r="1.8"/><circle cx="74" cy="172" r="1.3"/><circle cx="257" cy="142" r="1.3"/><circle cx="758" cy="149" r="1.4"/><circle cx="824" cy="122" r="1.6"/><circle cx="652" cy="176" r="1.5"/><path d="M189 169q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7Zm516-66q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z"/></g>
+        <path d="M702 179a26 26 0 1 0 34 32 28 28 0 0 1-34-32Z" fill="#efc795" opacity=".76"/>
+        <g stroke="#a77b68" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M258 354 356 263Q449 289 542 260L644 355Q541 325 456 346q-109-23-198 8Z" fill="url(#tent-shade)"/>
+          <path d="m277 349 10 40h331l8-40q-93-26-170-3-94-21-179 3Z" fill="#362630"/>
+          <path d="M356 263v126m186-129v129M258 354l-32 36m418-35 32 35" fill="none"/>
+          <path d="M325 333q134-37 253 0m-276 11q143-37 307 1" fill="none" stroke="#bb7776"/>
+          <path d="M286 360h103v13H286Zm222 0h112v13H508Z" fill="url(#weave)" stroke="none"/>
+          <path d="m412 386 17-43 25 3 19-4 20 44Z" fill="#b67c58"/><path d="m428 386 14-35h19l14 35Z" fill="#e4ae75" opacity=".85"/>
+          <path d="M423 388h57m-68 7h78m-91 7h104" fill="none" stroke="#c7977e"/>
+        </g>
+        <path d="M668 384q-8-10 2-22 0 8 6 10 2 7-2 12Zm-13 5 25-4m-22-1 21 6" fill="#ecaf77" stroke="#d49966" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="art-1" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M230 400V197Q242 106 342 72q100 34 112 125v203m-196 0V207q10-73 84-104 76 31 84 104v193M173 373h365m-347 17h330"/><path d="M315 318h55v52h-55zm9 0v-32l18-17 19 17v32m-31 31h26"/><path d="M520 388q40-125 122-158 81 34 122 158m-214 0q30-90 92-123 61 33 92 123"/><path d="M640 289v51m-25 27h51v18h-51z"/></g></symbol>
+      <symbol id="art-2" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="655" cy="220" r="98"/><circle cx="655" cy="220" r="67"/><circle cx="655" cy="220" r="33"/><path d="M458 372 655 220m-34 4 34-4-15 28M589 395l45-67m40 0 39 67M36 352l177-42 162 27 130-35m-405 79 167-32 83 22"/></g></symbol>
+      <symbol id="art-3" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 366q145-67 297-24t305-2q146-31 298 19M20 398q157-62 329-19t389-2"/><path d="m215 338 18-52 32 11q24-40 49-5 28-35 51 0l34 8 20-49 26-12 16 15-30 12-11 51-37 16-8 32m-56-33-8 32m-37-42-17 33m127-80 18 10m66 57 17-45 26 8q20-31 42-5 21-29 40 0l28 7 17-41 21-10 13 12-25 11-8 42-31 13-6 26m-46-27-6 27m-29-33-14 27"/></g></symbol>
+      <symbol id="art-4" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M616 102v255m-71 12h142l-31-14h-78zm-99-201h339m-315 0-45 111h90Zm277 0-45 111h90Zm-322 111q49 65 90 0m187 0q47 65 90 0"/><circle cx="616" cy="133" r="27"/><path d="M120 341h268v42H120m16-42 42-70h157l44 70m-171-69 4-42h34l14 41m22 0 1-64h31l17 64"/></g></symbol>
+      <symbol id="art-5" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="2.7"><circle cx="636" cy="231" r="130"/><circle cx="636" cy="231" r="114"/><circle cx="636" cy="231" r="88"/><path d="m636 113 103 178H533Zm0 235L533 171h206Zm-130-117h260m-130-130v260"/><circle cx="636" cy="231" r="11"/><path d="M110 389V252q16-86 126-139 107 53 125 139v137m-224 0V260q16-70 99-115 83 45 99 115v129m-224-24h250"/></g></symbol>
+      <symbol id="art-6" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M72 305q376-141 756 0v23Q448 201 72 328Zm15 78q82-9 82-60m21 54q8-77 97-82 87 2 98 64m31-1q9-74 95-72 85 1 95 78m30 2q7-62 80-59 73 3 94 77M31 395q131-42 287-15t320-3q130-23 231 15"/><path d="M280 237v-64m0 63h-50v-36h50m338 41v-68m0 64h50v-37h-50"/></g></symbol>
+      <symbol id="art-7" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M141 385V223q20-106 115-139 95 33 115 139v162m160 0V223q20-106 115-139 95 33 115 139v162M114 387h675M175 351h166v24H175zm386 0h166v24H561zM201 328v-26q51-25 111 0v26zm386 0v-26q51-25 111 0v26z"/><path d="m409 350 79 27m-79 0 79-27m-79-43q21-12 39 5 23-17 41-5v35q-18-12-41 0-20-13-39 0z"/></g></symbol>
+      <symbol id="art-8" viewBox="0 0 900 420"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M0 361q122-68 292-34t293 1q159-40 315 30M0 403q170-65 331-33t273 2q129-41 296-21"/><path d="M114 372l61-63 60 63zm61-63v63m470-14 62-74 75 78zm62-74v74m-310-34a57 57 0 0 1 113 0m-57-79v-32m-78 50-24-20m182 20 24-20"/><path d="M259 214v27m-13-14h26m362-49v26m-13-13h26"/></g></symbol>
+    </defs>
+  </svg>
+  <div class="landscape" aria-hidden="true">
+    <svg class="land art-0" viewBox="0 0 900 420"><use href="#art-0"/></svg>
+    <svg class="land art-1" viewBox="0 0 900 420"><use href="#art-1"/></svg>
+    <svg class="land art-2" viewBox="0 0 900 420"><use href="#art-2"/></svg>
+    <svg class="land art-3" viewBox="0 0 900 420"><use href="#art-3"/></svg>
+    <svg class="land art-4" viewBox="0 0 900 420"><use href="#art-4"/></svg>
+    <svg class="land art-5" viewBox="0 0 900 420"><use href="#art-5"/></svg>
+    <svg class="land art-6" viewBox="0 0 900 420"><use href="#art-6"/></svg>
+    <svg class="land art-7" viewBox="0 0 900 420"><use href="#art-7"/></svg>
+    <svg class="land art-8" viewBox="0 0 900 420"><use href="#art-8"/></svg>
   </div>
-
-  <!-- Top Presentation Bar -->
-  <header class="relative z-20 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur px-4 py-3 sm:px-8">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      
-      <!-- Brand & Project -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-md shadow-amber-500/20">
-          🔑
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-black text-white text-base sm:text-lg tracking-wide">مَقاليد</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">هاكاثون شراع</span>
-          </div>
-          <p class="text-[11px] text-slate-400">جلسة حسم مسار الابتكار: مشروع «عَقْل»</p>
-        </div>
+  <main id="welcome" class="welcome">
+    <div class="welcome-content">
+      <svg class="welcome-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>
+      <h1>مَقاليد <span class="wordmark-divider">|</span> <span class="latin-brand">MAQALID</span></h1>
+      <p class="motto">«نُعيدُ للتقنيةِ فطرةَ السؤال، ونُبقي للعقلِ سيادةَ الجواب.»</p>
+      <p id="welcome-greeting" class="welcome-greeting">أهلاً يا سليلَ النُّهى</p>
+      <blockquote class="verse"><span>«إذا غامَرْتَ في شَرَفٍ مَرومٍ ...</span> <span>فلا تَقْنَعْ بما دونَ النّجومِ»</span> <cite>— المتنبي</cite></blockquote>
+      <div class="action-row welcome-actions">
+        <button id="start-btn" class="primary" type="button">ابدأ المسير ←</button>
+        <button id="resume-btn" class="primary" type="button" hidden></button>
+        <button id="new-btn" type="button" hidden>بدء رحلة جديدة</button>
+        <button id="welcome-review-btn" type="button" hidden>راجع مِرآةُ المَسير</button>
+        <button id="welcome-retention-btn" type="button" hidden>اختبار الاستبقاء</button>
       </div>
-
-      <!-- Navigation & Controls -->
-      <div class="flex items-center gap-2 sm:gap-4">
-        <!-- Slide Count -->
-        <div class="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-xs font-mono text-amber-400">
-          <span id="currentSlideNum">1</span> / <span id="totalSlidesNum">6</span>
-        </div>
-
-        <!-- Speaker Notes Toggle -->
-        <button onclick="toggleNotesDrawer()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 transition">
-          <i class="fa-regular fa-comment-dots text-amber-400"></i>
-          <span class="hidden sm:inline">ملاحظات النقاش</span>
-        </button>
-
-        <!-- Fullscreen Button -->
-        <button onclick="toggleFullScreen()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs transition">
-          <i class="fa-solid fa-expand"></i>
-        </button>
+      <div class="welcome-tools">
+        <button id="welcome-voice" class="quiet" type="button">🔊 استمع إلى التحيّة</button>
+        <span aria-hidden="true">◆</span>
+        <button id="welcome-mute" class="quiet" type="button" aria-pressed="false">شغّل صوت الصحراء</button>
       </div>
-
-    </div>
-  </header>
-
-  <!-- Slide Canvas Container -->
-  <main class="relative z-10 flex-grow max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex items-center justify-center">
-    
-    <!-- ================= SLIDE 1: COVER & IDENTITY ================= -->
-    <div id="slide-1" class="slide-transition w-full space-y-6">
-      <div class="glass-panel p-8 sm:p-12 rounded-3xl glow-accent border-amber-500/20 text-center space-y-6 relative overflow-hidden">
-        
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
-          <span>✨</span>
-          <span>ورقة عمل الفريق التحضيرية — هاكاثون شراع</span>
-        </div>
-
-        <div class="space-y-3">
-          <h1 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 leading-tight">
-            مَقاليد | مشروع عَقْل
-          </h1>
-          <p class="text-xl sm:text-2xl font-bold text-slate-200">
-            «لكل عقلٍ مفاتيح، ولكل معرفةٍ أبواب»
-          </p>
-        </div>
-
-        <div class="max-w-2xl mx-auto bg-slate-900/60 p-5 rounded-2xl border border-slate-800 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-          «مَقاليد» تعني المفاتيح؛ والمفتاح لا يفتح الباب نيابةً عن صاحبه، بل يمنحه القدرة على فتحه. من هنا تنطلق فلسفتنا: <strong class="text-amber-400 font-bold">لا نمنح الطالب إجابات جاهزة تُعطّل عقله، بل نمنحه مفاتيح التفكير والتحليل ليكتشف المعرفة بنفسه.</strong>
-        </div>
-
-        <!-- Principles Badges -->
-        <div class="pt-2 flex flex-wrap justify-center gap-3 text-xs font-semibold">
-          <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-lightbulb text-amber-400"></i> الفهم قبل الإجابة
-          </span>
-          <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-question text-cyan-400"></i> السؤال بداية المعرفة
-          </span>
-          <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-brain text-emerald-400"></i> العقل قبل الأداة
-          </span>
-          <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-chart-line text-purple-400"></i> الأثر قبل المظهر
-          </span>
-        </div>
-
+      <div class="action-row welcome-classroom">
+        <button id="teacher-open" type="button" aria-haspopup="dialog" aria-controls="teacher-dialog">دخول المدرّس</button>
+        <button id="student-join-open" type="button" aria-haspopup="dialog" aria-controls="student-join-dialog">انضم إلى صف</button>
+      </div>
+      <div class="welcome-diwan">
+        <button id="welcome-diwan-btn" class="quiet" type="button" aria-controls="diwan" aria-haspopup="dialog">ديوان التحكيم ومعاينة المحكّمين</button>
       </div>
     </div>
-
-    <!-- ================= SLIDE 2: THE ARAB-WIDE PROBLEM ================= -->
-    <div id="slide-2" class="slide-transition hidden w-full space-y-6">
-      <div class="glass-panel p-6 sm:p-10 rounded-3xl space-y-6">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">المشكلة الكبرى والفرصة</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">أزمة التفكير والتوظيف في العالم العربي</h2>
-          </div>
-          <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">The Problem Space</span>
-        </div>
-
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          تستثمر الدول العربية المليارات في التحول المعرفي والرقمي، لكننا نواجه فجوة حارقة في مخرجات التعليم الجامعي؛ الذكاء الاصطناعي التوليدي لم يحل مشكلة التعليم، بل خلق ظاهرة خطيرة:
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Card 1 -->
-          <div class="bg-slate-900/90 p-5 rounded-2xl border border-rose-500/30 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-sm">
-              <i class="fa-solid fa-clone"></i>
-            </div>
-            <h3 class="text-base font-bold text-white">وهم الفهم (Illusion of Learning)</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              الطالب يستخرج حلاً مثالياً للواجب في ثانيتين من ChatGPT، فيحصل على درجة كاملة دون استيعاب المبادئ وراء الخطوات.
-            </p>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="bg-slate-900/90 p-5 rounded-2xl border border-amber-500/30 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <h3 class="text-base font-bold text-white">أزمة التقييم الجامعي</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              كواشف الذكاء الاصطناعي أثبتت فشلها (False Positives)، والأساتذة عاجزون عن التأكد من فهم الطلاب الحقيقي في القاعات المزدحمة.
-            </p>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="bg-slate-900/90 p-5 rounded-2xl border border-cyan-500/30 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">
-              <i class="fa-solid fa-briefcase"></i>
-            </div>
-            <h3 class="text-base font-bold text-white">صدمة سوق العمل العربي</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              الخريج يحمل شهادة ودرجات مرتفعة، لكنه يسقط في أول مقابلة تقنية بسبب عجزه عن التفكير التحليلي وحل المشكلات التجريدية.
-            </p>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-200 flex items-center gap-3">
-          <i class="fa-solid fa-bullseye text-amber-400 text-lg"></i>
-          <span><b>خلاصة المشكلة للجنة شراع:</b> نحن لا نحل مشكلة الغش، بل نحل مشكلة "تآكل التفكير النقدي لدى الخريج العربي".</span>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= SLIDE 3: TARGET AUDIENCE ================= -->
-    <div id="slide-3" class="slide-transition hidden w-full space-y-6">
-      <div class="glass-panel p-6 sm:p-10 rounded-3xl space-y-6">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">تحديد الفئة الأكثر مظلومية</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">لماذا السنة التحضيرية / أولى جامعة؟</h2>
-          </div>
-          <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-800">The Beachhead Market</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          
-          <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
-            <h3 class="font-bold text-white text-base flex items-center gap-2">
-              <span class="text-rose-400">⚡</span>
-              صدمة الانتقال من التلقين إلى التجريد
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              في المدرسة الثانوية، يتدرب الطالب على قوانين مكررة وأسئلة متوقعة. في السنة الجامعية الأولى (هندسة / حاسب)، يصطدم الطالب لأول مرة بمفاهيم مجردة تتطلب برهاناً واستنتاجاً وتفكيراً رياضياً لم يتعلمه من قبل.
-            </p>
-            <div class="text-[11px] text-amber-400 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
-              أعلى معدلات رسوب وتعثر في الجامعات العربية تتركز في مواد السنة الأولى التحضيرية.
-            </div>
-          </div>
-
-          <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
-            <h3 class="font-bold text-white text-base flex items-center gap-2">
-              <span class="text-cyan-400">🌊</span>
-              فجوة الأدوات العربية (المحيط الأزرق)
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              مرحلة الطفولة والابتدائي مليئة بألعاب الحساب؛ ومرحلة الثانوي مغطاة بمنصات القدرات؛ أما طالب الجامعة فهو وحيد: إما كتب إنجليزية معقدة أو ذكاء اصطناعي يعطيه الإجابة الجاهزة دون أن يعلّمه كيف يفكر.
-            </p>
-            <div class="text-[11px] text-cyan-400 bg-cyan-500/10 p-2.5 rounded-lg border border-cyan-500/20">
-              لا توجد منصة ذكاء اصطناعي عربية واحدة مخصصة لتدريب الطالب الجامعي سقراطياً.
-            </div>
-          </div>
-
-        </div>
-
-        <!-- B2B Business Value -->
-        <div class="bg-gradient-to-r from-slate-900 to-slate-850 p-5 rounded-2xl border border-slate-750 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="space-y-1 text-center sm:text-right">
-            <h4 class="text-sm font-bold text-white">الجدوى الاستثمارية للجامعات (B2B SaaS)</h4>
-            <p class="text-xs text-slate-400">الجامعات تدفع مبالغ ضخمة لشراء برامج تقلل نسب الرسوب وتضمن نزاهة الواجبات وجودة الخريجين.</p>
-          </div>
-          <span class="shrink-0 px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl shadow-md">
-            نموذج عمل قابل للبيع
-          </span>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= SLIDE 4: INTERACTIVE SUBJECT VOTING ================= -->
-    <div id="slide-4" class="slide-transition hidden w-full space-y-6">
-      <div class="glass-panel p-6 sm:p-10 rounded-3xl space-y-6">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">تصويت تفاعلي للفريق</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">ما هي أصعب مادة نبدأ بها كنموذج أولي؟</h2>
-          </div>
-          <span class="text-xs text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">اضغط للتصويت مع الفريق</span>
-        </div>
-
-        <p class="text-xs sm:text-sm text-slate-300">
-          اختر مع فريقك المادة التي تشعرون أنها ستبهر لجنة التحكيم أكثر وتمتلك قابلية أعلى للتحقق البرمجي الدقيق:
-        </p>
-
-        <!-- 3 Subject Cards with Live Votes -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          
-          <!-- Subject 1: Discrete Math & Logic -->
-          <div id="card-discrete" class="bg-slate-900/90 hover:bg-slate-850 p-5 rounded-2xl border-2 border-amber-500/60 transition cursor-pointer flex flex-col justify-between space-y-4" onclick="castVote('discrete')">
-            <div class="space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">
-                  1
-                </span>
-                <span class="text-[10px] font-bold text-amber-300 bg-amber-950 px-2 py-0.5 rounded border border-amber-800">الأعلى دقة تقنياً</span>
-              </div>
-              <h3 class="font-bold text-white text-base">المنطق والرياضيات المتقطعة</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                (البراهين، الاستقراء الرياضي، جداول الصواب والخطأ). قواعدها ثنائية صارمة، مما يمنع هلوسة الذكاء الاصطناعي تماماً عبر محرك SymPy.
-              </p>
-            </div>
-            
-            <div class="space-y-1.5 pt-3 border-t border-slate-800">
-              <div class="flex justify-between text-xs font-bold">
-                <span class="text-amber-400">أصوات الفريق: <span id="votes-discrete">5</span></span>
-                <span id="percent-discrete" class="text-slate-400">55%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="bar-discrete" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 55%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subject 2: CS101 & Algorithms -->
-          <div id="card-algo" class="bg-slate-900/90 hover:bg-slate-850 p-5 rounded-2xl border border-slate-800 transition cursor-pointer flex flex-col justify-between space-y-4" onclick="castVote('algo')">
-            <div class="space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">
-                  2
-                </span>
-                <span class="text-[10px] font-bold text-cyan-300 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">الأعلى طلباً بالسوق</span>
-              </div>
-              <h3 class="font-bold text-white text-base">أساسيات البرمجة والتفكير الخوارزمي</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                (تتبع الكود، تراكيب الحلقات والمصفوفات). الطالب ينسخ الكود ولا يفهم تدفق المتغيرات، والنظام يدربه على تتبع الكود ذهنياً.
-              </p>
-            </div>
-            
-            <div class="space-y-1.5 pt-3 border-t border-slate-800">
-              <div class="flex justify-between text-xs font-bold">
-                <span class="text-cyan-400">أصوات الفريق: <span id="votes-algo">3</span></span>
-                <span id="percent-algo" class="text-slate-400">30%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="bar-algo" class="h-full bg-cyan-500 rounded-full transition-all duration-300" style="width: 30%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Subject 3: Calculus 1 -->
-          <div id="card-calc" class="bg-slate-900/90 hover:bg-slate-850 p-5 rounded-2xl border border-slate-800 transition cursor-pointer flex flex-col justify-between space-y-4" onclick="castVote('calc')">
-            <div class="space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm">
-                  3
-                </span>
-                <span class="text-[10px] font-bold text-purple-300 bg-purple-950 px-2 py-0.5 rounded border border-purple-800">الأشمل لكل الكليات</span>
-              </div>
-              <h3 class="font-bold text-white text-base">التفاضل والتكامل (Calculus 1)</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                (النهايات والاشتقاق وتطبيقاته). مادة إلزامية لجميع التخصصات العلمية، ولكن التحقق من خطواتها الرياضية يتطلب وقتاً أطول للبرمجة.
-              </p>
-            </div>
-            
-            <div class="space-y-1.5 pt-3 border-t border-slate-800">
-              <div class="flex justify-between text-xs font-bold">
-                <span class="text-purple-400">أصوات الفريق: <span id="votes-calc">1</span></span>
-                <span id="percent-calc" class="text-slate-400">15%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="bar-calc" class="h-full bg-purple-500 rounded-full transition-all duration-300" style="width: 15%"></div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="text-center">
-          <p class="text-xs text-amber-300/80 bg-amber-500/5 py-2 px-4 rounded-xl border border-amber-500/20 inline-block">
-            💡 <b>توصية الخبراء:</b> المنطق الرياضي هو الخيار الأكثر إبهاراً تقنياً والأسهل برمجياً في الهاكاثون لغياب الهلوسة.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= SLIDE 5: SOLUTIONS ANALYSIS ================= -->
-    <div id="slide-5" class="slide-transition hidden w-full space-y-6">
-      <div class="glass-panel p-6 sm:p-10 rounded-3xl space-y-6">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">غربلة الأفكار التقنية</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">مقارنة الحلول الثلاثة: أين تقع الضربة القاضية؟</h2>
-          </div>
-          <span class="text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">Solution Architecture</span>
-        </div>
-
-        <div class="space-y-4">
-          
-          <!-- Solution 1: Too Complicated -->
-          <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4 opacity-75">
-            <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold shrink-0">
-              ❌
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-slate-200 text-sm">الحل المعقد: بناء منصة ومناهج كاملة لكل المواد</h3>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                محاولة تغطية كل مقررات الجامعة وفيديوهات وشروحات. مشكلته: مستحيل تنفيذه في أسبوعين، ويشتت تركيز لجنة التحكيم.
-              </p>
-            </div>
-          </div>
-
-          <!-- Solution 2: Too Weak -->
-          <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-start gap-4 opacity-75">
-            <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold shrink-0">
-              ⚠️
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-bold text-slate-200 text-sm">الحل الضعيف: شات بوت تقليدي مبرمج بالـ Prompt</h3>
- مجرد واجهة شات بوت تطلب من الذكاء الاصطناعي "أن يسأل الطالب أسئلة". مشكلته: الطالب سيهرب منه فوراً لـ ChatGPT، واللجنة ستعتبره مجرد Wrapper سطحي.
-              </p>
-            </div>
-          </div>
-
-          <!-- Solution 3: The Winning Solution -->
-          <div class="p-5 rounded-2xl bg-gradient-to-r from-amber-950/30 to-slate-900 border-2 border-amber-500/70 flex items-start gap-4 shadow-lg shadow-amber-500/10">
-            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-lg shrink-0">
-              💎
-            </div>
-            <div class="space-y-2">
-              <div class="flex items-center gap-2">
-                <h3 class="font-extrabold text-white text-base">الحل الأذكى: «مِسبار عَقْل | أداة تسليم تفاعلية لدرس مجرد واحد»</h3>
-                <span class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold">الحل المعتمد</span>
-              </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                • <b>السبورة التفاعلية الصامتة:</b> الطالب يدخل لتسليم إثبات مسألة محددة خطوة بخطوة، والذكاء يفحص صحة الخطوة فقط.<br>
-                • <b>نظام المفاتيح السقراطية (Scaffolding):</b> تلميحات مفاهيمية أو أمثلة مضادة تخصم من نقاط الاستقلالية.<br>
-                • <b>مؤشر استقلالية التفكير (Autonomy Index):</b> تقرير حي يُسلَّم للأستاذ يثبت هل الطالب فكّر بنفسه أم اعتمد على التوجيه.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ================= SLIDE 6: DECISION & TWO-WEEK ROADMAP ================= -->
-    <div id="slide-6" class="slide-transition hidden w-full space-y-6">
-      <div class="glass-panel p-6 sm:p-10 rounded-3xl space-y-6">
-        
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-4">
-          <div>
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">خطة العمل والتنفيذ</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">أسئلة الحسم وخطة أسبوعي الهاكاثون</h2>
-          </div>
-          <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-800">Action Plan</span>
-        </div>
-
-        <!-- 3 Decision Questions for Team -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          
-          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <span class="text-amber-400 font-bold text-xs">سؤال الحسم 1</span>
-            <h4 class="text-sm font-bold text-white">هل اتفقنا على المنطق الرياضي؟</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              تثبيت موضوع "البرهان بالاستقراء الرياضي" ليكون المسألة النموذجية التي سنبني عليها العرض والـ MVP.
-            </p>
-          </div>
-
-          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <span class="text-cyan-400 font-bold text-xs">سؤال الحسم 2</span>
-            <h4 class="text-sm font-bold text-white">توزيع أدوار الفريق في أسبوعين</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              • <b>المسار التقني:</b> الواجهة + ربط محرك المنطق والـ Guardrail.<br>
-              • <b>مسار المحتوى والتربية:</b> صياغة المفاتيح السقراطية والمسألة.<br>
-              • <b>مسار العرض (Pitch):</b> السلايدات والتدريب على الإلقاء.
-            </p>
-          </div>
-
-          <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
-            <span class="text-emerald-400 font-bold text-xs">سؤال الحسم 3</span>
-            <h4 class="text-sm font-bold text-white">رسالتنا الخالدة للجنة شراع</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              "نحن فريق مَقاليد.. نؤمن بأن الذكاء الاصطناعي وجد ليعزز العقل البشري لا ليستبدله، وعَقْل هو مفتاح المستقبل."
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Readiness Checklist -->
-        <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span class="text-slate-300 font-bold">جاهزية التنفيذ بأدوات الـ AI:</span>
-          <span class="text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-lg border border-emerald-800">✅ التكلفة: شبه مجانية (Free Tiers)</span>
-          <span class="text-cyan-400 bg-cyan-950/60 px-3 py-1 rounded-lg border border-cyan-800">✅ مدة التطوير: 7 - 10 أيام</span>
-          <span class="text-amber-400 bg-amber-950/60 px-3 py-1 rounded-lg border border-amber-800">✅ الأثر: مباشر ومقنع للتحكيم</span>
-        </div>
-
-      </div>
-    </div>
-
+    <div class="welcome-sadu sadu" aria-hidden="true"></div>
   </main>
 
-  <!-- Bottom Interactive Presentation Controls Bar -->
-  <footer class="relative z-20 border-t border-slate-800/80 bg-slate-950/80 backdrop-blur px-4 py-4 sm:px-8">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
-      
-      <!-- Prev Button -->
-      <button onclick="prevSlide()" id="prevBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-sm font-bold flex items-center gap-2 transition disabled:opacity-30 disabled:cursor-not-allowed">
-        <i class="fa-solid fa-arrow-right"></i>
-        <span>السابق</span>
-      </button>
-
-      <!-- Dots Indicators -->
-      <div class="flex items-center gap-2" id="dotsContainer">
-        <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-amber-500 transition-all"></button>
-        <button onclick="goToSlide(2)" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></button>
-        <button onclick="goToSlide(3)" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></button>
-        <button onclick="goToSlide(4)" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></button>
-        <button onclick="goToSlide(5)" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></button>
-        <button onclick="goToSlide(6)" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></button>
-      </div>
-
-      <!-- Next Button -->
-      <button onclick="nextSlide()" id="nextBtn" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 text-sm font-black flex items-center gap-2 shadow-lg shadow-amber-500/20 transition">
-        <span>التالي</span>
-        <i class="fa-solid fa-arrow-left"></i>
-      </button>
-
-    </div>
-  </footer>
-
-  <!-- Slide Notes Drawer (Modal) -->
-  <div id="notesDrawer" class="fixed inset-y-0 left-0 w-full sm:w-96 bg-slate-950 border-r border-slate-800 z-50 p-6 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col justify-between">
-    <div class="space-y-4">
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
-          <i class="fa-regular fa-comment-dots"></i>
-          <span>ملاحظات قائد الفريق ومحاور النقاش</span>
+  <div id="journey" hidden>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg><div><strong>مَقاليد <small>MAQALID</small></strong><p class="motto">«نُعيدُ للتقنيةِ فطرةَ السؤال، ونُبقي للعقلِ سيادةَ الجواب.»</p></div></div>
+        <div class="header-actions">
+          <output id="timer" class="timer" aria-label="الوقت النشط المتبقي" aria-live="off">25:00</output>
+          <button id="focus-mode-btn" type="button" aria-pressed="false">التركيز</button>
+          <button id="mirror-btn" type="button" disabled>مِرآةُ المَسير</button>
+          <details id="session-tools" class="session-tools">
+            <summary id="session-tools-summary" aria-controls="session-tools-panel">أدوات الجلسة <span class="session-tools-chevron" aria-hidden="true">▾</span></summary>
+            <div id="session-tools-panel" class="session-tools-panel">
+              <button id="sovereignty-toggle" type="button" aria-pressed="false" title="فعّل السيادة المحلية لإيقاف الاتصال بالمرافق">العقلُ سيدُ الموقف</button>
+              <button id="parking-lot-btn" type="button">دفتر الخواطر</button>
+              <button id="ambient-toggle" type="button" aria-pressed="false">صوت الصحراء</button>
+              <button id="global-mute" type="button" aria-pressed="false">كتم الصوت</button>
+            </div>
+          </details>
         </div>
-        <button onclick="toggleNotesDrawer()" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
-      <div id="notesContent" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3 max-h-[80vh] overflow-y-auto">
-        <!-- Dynamic Notes Injected by JS -->
-      </div>
-    </div>
-    <div class="text-[11px] text-slate-500 border-t border-slate-800 pt-3 text-center">
-      ملاحظات خاصة باجتماع أعضاء فريق مَقاليد
-    </div>
+    </header>
+
+    <aside id="judge-preview-banner" class="judge-preview-banner" aria-label="وضع معاينة المحكّم" hidden>
+      <p role="status">معاينة المحكّم · يمكنك فتح أي خطوة والاطلاع على مرآة المسير.</p>
+      <button id="judge-preview-exit" class="quiet" type="button">إنهاء المعاينة</button>
+    </aside>
+
+    <nav class="caravan" aria-label="مسار الدرس">
+      <div class="caravan-caption"><span>مُستَهَلُّ المَسير</span><span id="caravan-current"></span><span>مَضارِبُ الحِكمَة</span></div>
+      <div id="progress-track" class="progress" aria-hidden="true"></div>
+      <details id="step-map"><summary>خريطة الخطوات <span aria-hidden="true">▾</span></summary><ol id="step-list"></ol></details>
+      <p id="class-sync-status" class="caption" role="status" hidden></p>
+    </nav>
+
+    <main id="step-deck" class="step-deck">
+      <section data-card="1" class="step-card" hidden aria-labelledby="step-title-1">
+        <h1 id="step-title-1" tabindex="-1">التهيئة والتركيز</h1>
+        <p class="intro">اختر اسمًا نناديك به، واكتب ما تودّ فهمه قبل نهاية المسير.</p>
+        <form id="setup-form">
+          <div class="form-grid">
+            <label>الاسم المستعار <input id="nickname" name="nickname" maxlength="40" required autocomplete="off"></label>
+            <label>رمز الصف <span class="muted">اختياري</span><input id="class-code" name="classCode" maxlength="32" autocomplete="off" placeholder="تعلّم حر"></label>
+          </div>
+          <label>نيّة التعلّم في سطر <input id="intention" name="intention" required maxlength="140" placeholder="أريد أن أفهم متى يتوقف التكرار"></label>
+          <fieldset class="duration"><legend>مدة الجلسة</legend>
+            <label><input type="radio" name="duration" value="25" checked> 25 دقيقة</label>
+            <label><input type="radio" name="duration" value="45"> 45 دقيقة</label>
+          </fieldset>
+          <label class="inline-check"><input id="focus-setup" type="checkbox"> تفعيل وضع التركيز</label>
+          <p class="caption">يمكنك تفعيل «عدم الإزعاج» على جهازك لتقليل المقاطعات.</p>
+          <ol class="mini-roadmap"><li>المتغيرات <span>متجاوَز</span></li><li aria-current="step">حلقة التكرار المحدود <span>الدرس النشط</span></li><li>التكرار المشروط <span>مقفل</span></li><li>المصفوفات <span>مقفل</span></li></ol>
+          <p id="setup-feedback" class="feedback" role="status"></p>
+          <button class="primary" type="submit">إلى مَرمى البَصيرَة ←</button>
+        </form>
+      </section>
+
+      <section data-card="2" class="step-card" hidden aria-labelledby="step-title-2">
+        <div class="section-heading"><div><h1 id="step-title-2" tabindex="-1">مَرمى البَصيرَة</h1><p class="intro">أجب عن سؤالين لتحديد ما يحتاج إلى مزيد من التدريب.</p></div><svg class="target-emblem" viewBox="0 0 160 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="93" cy="49" r="39"/><circle cx="93" cy="49" r="27"/><circle cx="93" cy="49" r="14"/><path d="m20 94 73-45-6 17m6-17-18 2M75 84l-12 22m47-22 11 22M18 85l12 4-3 12"/></g></svg></div>
+        <div class="tile-grid"><article><h2>العدّاد</h2><p>أوّل الغيث قطرة. حدّد من أين تبدأ.</p></article><article><h2>شرط التوقف</h2><p>لكل مقام مقال. حدّد متى تستمر ومتى تقف.</p></article><article><h2>مقدار الزيادة</h2><p>من سار على الدرب وصل. اختر مقدار كل خطوة.</p></article><article><h2>تتبّع التنفيذ</h2><p>في التأني السلامة. دوّن ما حدث في كل دورة.</p></article></div>
+        <form id="diagnostic-form">
+          <fieldset id="diagnostic-a" class="choice-group">
+            <legend>نعدّ الأغراض من ١ إلى ٤ شاملًا. كيف نبدأ ومتى نستمر؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="diagnostic-a" value="correct" required><span>نبدأ من ١ ونستمر ما دام العدد لا يتجاوز ٤.</span></label>
+              <label class="choice-card"><input type="radio" name="diagnostic-a" value="init" required><span>نبدأ من ٠ ونستمر حتى ٤.</span></label>
+              <label class="choice-card"><input type="radio" name="diagnostic-a" value="condition" required><span>نبدأ من ١ ونستمر ما دام العدد أقل من ٤.</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="diagnostic-b" class="choice-group">
+            <legend>بدأنا من ١ وزدنا ٢ بعد كل زيارة. ماذا نزور حتى ٥؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="diagnostic-b" value="increment" required><span>١، ٢، ٣، ٤، ٥</span></label>
+              <label class="choice-card"><input type="radio" name="diagnostic-b" value="correct" required><span>١، ٣، ٥</span></label>
+              <label class="choice-card"><input type="radio" name="diagnostic-b" value="trace" required><span>١، ٣، ٥، ٧</span></label>
+            </div>
+          </fieldset>
+          <button class="primary" type="submit">سَدِّدِ المَرمى ←</button>
+        </form>
+      </section>
+
+      <section data-card="3" class="step-card" hidden aria-labelledby="step-title-3">
+        <h1 id="step-title-3" tabindex="-1">أين ومتى نستخدم حلقة التكرار؟</h1>
+        <p class="intro">إذا كان عدد المرات أو نطاق العدّ معلومًا، فحلقة العدّ مناسبة. وإذا كنت تكرّر العمل إلى أن يتحقق شرط ولا تعرف عدد المحاولات، فاختر التكرار المشروط.</p>
+        <div id="example-beginner" class="tile-grid two" aria-label="أمثلة للمبتدئ">
+          <article><h2>مبتدئ · عدد معلوم</h2><p>وزّع كراسة واحدة على كل طالب في صف من ٢٠ طالبًا؛ تعرف أن التوزيع سيُنفّذ ٢٠ مرة.</p></article>
+          <article><h2>مبتدئ · عدد غير معلوم</h2><p>أعد طلب كلمة المرور إلى أن تُكتب صحيحة؛ عدد المحاولات يتبيّن أثناء العمل.</p></article>
+        </div>
+        <div id="example-intermediate" class="tile-grid two" aria-label="أمثلة للمستوى المتوسط" hidden>
+          <article><h2>متوسط · نطاق معلوم</h2><p>راجع كل صفحة زوجية من الصفحة ٢ إلى ١٢. الانتقال صفحتين في كل دورة يزور ست صفحات.</p></article>
+          <article><h2>متوسط · انتهاء بشرط</h2><p>راجع سجلًّا حتى تصادف أول قيد ناقص. عدد القيود التي ستراجعها يعتمد على مكان القيد الناقص.</p></article>
+        </div>
+        <form id="classify-form">
+          <fieldset id="classify-choice" aria-describedby="classify-feedback" class="choice-group">
+            <legend>أيّ موقف يناسب حلقة العدّ؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="classify-choice" value="unknown" required><span>المشي حتى أجد صديقًا.</span></label>
+              <label class="choice-card"><input type="radio" name="classify-choice" value="known" required><span>ختم ٨ رسائل، واحدة بعد الأخرى.</span></label>
+              <label class="choice-card"><input type="radio" name="classify-choice" value="wait" required><span>الانتظار حتى تهدأ الريح.</span></label>
+            </div>
+          </fieldset>
+          <p id="classify-feedback" class="feedback" role="status"></p>
+          <div class="action-row"><button class="primary" type="submit">تحقّق وتابع ←</button><button id="classify-skip" type="button" hidden>اكتفِ بالخلاصة وتابع</button></div>
+        </form>
+      </section>
+
+      <section data-card="4" class="step-card" hidden aria-labelledby="step-title-4">
+        <h1 id="step-title-4" tabindex="-1">عِش الحاجة واقدح الفكرة</h1>
+        <p class="intro" id="invoice-pain">عند حساب فاتورة طويلة يدويًا، قد تنسى ثمن غرض أو تضيفه مرتين. ما العمل الذي تستطيع تكراره لكل غرض؟</p>
+        <p>فاتورة شراء ٤ أغراض، كل غرض بـ ١٠ ريالات. يبدأ المجموع من صفر ويتوقف الحساب بعد الغرض الرابع.</p>
+        <div class="invoice">
+          <ol id="invoice-items" aria-label="أغراض الفاتورة المضافة" hidden>
+            <li hidden>الغرض ١ <span>أضف ١٠ ← المجموع ١٠ ريالات</span></li>
+            <li hidden>الغرض ٢ <span>أضف ١٠ ← المجموع ٢٠ ريالًا</span></li>
+            <li hidden>الغرض ٣ <span>أضف ١٠ ← المجموع ٣٠ ريالًا</span></li>
+            <li hidden>الغرض ٤ <span>أضف ١٠ ← المجموع ٤٠ ريالًا</span></li>
+          </ol>
+          <div class="action-row"><button id="add-item" type="button" aria-controls="invoice-items invoice-total">+ أضف غرضًا</button><output id="invoice-total" aria-live="polite">المجموع ٠ ريال</output></div>
+        </div>
+        <form id="idea-form" aria-describedby="idea-instructions">
+          <h2>قدح الفكرة: بناء منطق الفاتورة</h2>
+          <p id="idea-instructions">أضف الأغراض الأربعة، ثم اختر عبارة واحدة لكل جزء من منطق الفاتورة.</p>
+          <fieldset class="choice-group">
+            <legend>١. من أين نبدأ؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="init" value="zero-first" required><span>نضبط المجموع على صفر ونبدأ بالغرض الأول.</span></label>
+              <label class="choice-card"><input type="radio" name="init" value="price-first" required><span>نضبط المجموع على ثمن الغرض ونبدأ بالغرض الأول.</span></label>
+              <label class="choice-card"><input type="radio" name="init" value="zero-second" required><span>نضبط المجموع على صفر ونبدأ بالغرض الثاني.</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group">
+            <legend>٢. متى نتوقّف؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="condition" value="before-fourth" required><span>نتوقّف قبل حساب ثمن الغرض الرابع.</span></label>
+              <label class="choice-card"><input type="radio" name="condition" value="including-fourth" required><span>نتوقّف بعد حساب ثمن الغرض الرابع.</span></label>
+              <label class="choice-card"><input type="radio" name="condition" value="after-fifth" required><span>نتوقّف بعد حساب ثمن الغرض الخامس.</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group">
+            <legend>٣. كيف يتغيّر رقم الغرض؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="increment" value="plus-price" required><span>نزيد رقم الغرض عشرة.</span></label>
+              <label class="choice-card"><input type="radio" name="increment" value="same-item" required><span>نُبقي رقم الغرض كما هو.</span></label>
+              <label class="choice-card"><input type="radio" name="increment" value="next-item" required><span>نزيد رقم الغرض واحدًا لننتقل إلى التالي.</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="choice-group">
+            <legend>٤. ما العمل الذي يتكرّر؟</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="body" value="reset-total" required><span>نعيد المجموع إلى صفر عند كل غرض.</span></label>
+              <label class="choice-card"><input type="radio" name="body" value="add-price" required><span>نضيف ثمن الغرض الحالي إلى المجموع.</span></label>
+              <label class="choice-card"><input type="radio" name="body" value="replace-total" required><span>نستبدل المجموع بثمن الغرض الحالي.</span></label>
+            </div>
+          </fieldset>
+          <p id="idea-feedback" class="feedback" role="status"></p>
+          <button class="primary" type="submit">أرسل الفكرة وتابع ←</button>
+        </form>
+      </section>
+
+      <section data-card="5" class="step-card" hidden aria-labelledby="step-title-5">
+        <h1 id="step-title-5" tabindex="-1">المسرح البصري للذاكرة</h1>
+        <p class="intro">تتبّع تغيّر رقم الغرض والمجموع، ثم توقّع النتيجة قبل إضافة الغرض الرابع.</p>
+        <div id="visual-stage-container"></div><div id="visual-controls"></div>
+        <p id="visual-feedback" class="feedback" role="status"></p>
+        <button id="visual-continue" class="primary" type="button" disabled>إلى الجسر اللغوي ←</button>
+      </section>
+
+      <section data-card="6" class="step-card" hidden aria-labelledby="step-title-6">
+        <h1 id="step-title-6" tabindex="-1">الجسر اللغوي ثلاثي الطبقات</h1>
+        <p class="intro">اعبر من وصف الفاتورة بالعربية إلى حلقة تستطيع تشغيلها وتتبعها.</p>
+        <div class="tabs" role="tablist" aria-label="طبقات الجسر">
+          <button id="tab-ar" type="button" role="tab" aria-selected="true" aria-controls="layer-ar">١. المنطق العربي</button>
+          <button id="tab-lex" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="layer-lex">٢. القاموس الحي</button>
+          <button id="tab-cpp" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="layer-cpp">٣. مختبر C++</button>
+        </div>
+        <section id="layer-ar" role="tabpanel" aria-labelledby="tab-ar"><p>اجعل المجموع صفرًا. ابدأ بالغرض الأول، واختبر قبل كل دورة أن رقم الغرض لا يتجاوز أربعة. أضف الثمن إلى المجموع ثم انتقل إلى الغرض التالي.</p><button class="quiet" data-tab-target="1" type="button">إلى القاموس الحي ←</button></section>
+        <section id="layer-lex" role="tabpanel" aria-labelledby="tab-lex" hidden>
+          <dl class="lexicon"><div><dt><code dir="ltr">for</code></dt><dd>حلقة تجمع البداية والشرط والتحديث. يبدأ التنفيذ بالجسم فقط إذا تحقق الشرط.</dd></div><div><dt><code dir="ltr">int</code></dt><dd>نوع للأعداد الصحيحة. نستخدمه للعدّاد والمجموع.</dd></div><div><dt><code dir="ltr">&lt;=</code></dt><dd>أصغر من أو يساوي. يشمل الحدّ نفسه.</dd></div><div><dt><code dir="ltr">++</code></dt><dd>يزيد قيمة المتغير واحدًا.</dd></div><div><dt><code dir="ltr">+=</code></dt><dd>يضيف المقدار الواقع يمينه إلى المتغير ويحفظ الناتج فيه.</dd></div></dl>
+          <figure class="counter-example">
+            <figcaption><strong>كيف نستعمل العدّاد داخل جسم الحلقة؟</strong></figcaption>
+            <p>يمثّل <code dir="ltr">i</code> رقم الغرض الجاري. إذا وضعنا السطر الآتي داخل جسم الحلقة، يطبع في كل دورة رقم الغرض الذي نحسب ثمنه.</p>
+            <pre dir="ltr"><code>std::cout &lt;&lt; i &lt;&lt; '\n';</code></pre>
+            <table>
+              <caption>علاقة قيمة العدّاد بالرقم المطبوع</caption>
+              <thead><tr><th scope="col">قيمة <code dir="ltr">i</code></th><th scope="col">رقم الغرض المطبوع</th></tr></thead>
+              <tbody><tr><th scope="row">١</th><td>١</td></tr><tr><th scope="row">٢</th><td>٢</td></tr><tr><th scope="row">٣</th><td>٣</td></tr><tr><th scope="row">٤</th><td>٤</td></tr></tbody>
+            </table>
+          </figure>
+          <div class="action-row"><a href="https://en.cppreference.com/w/cpp/language/for.html" target="_blank" rel="noopener noreferrer">توثيق الحلقة</a><a href="https://en.cppreference.com/w/cpp/language/operator_assignment.html" target="_blank" rel="noopener noreferrer">توثيق المعاملات</a><button class="quiet" data-tab-target="2" type="button">إلى المختبر ←</button></div>
+        </section>
+        <section id="layer-cpp" role="tabpanel" aria-labelledby="tab-cpp" hidden><div id="cpp-runner-container"></div></section>
+        <p id="cpp-feedback" class="feedback" role="status"></p>
+        <button id="cpp-continue" class="primary" type="button" disabled>إلى المناظرة ←</button>
+      </section>
+
+      <section data-card="7" class="step-card" hidden aria-labelledby="step-title-7">
+        <h1 id="step-title-7" tabindex="-1">المناظرة العلمية والإفادة</h1>
+        <section id="debate-panel" class="exercise" aria-labelledby="debate-title">
+          <h2 id="debate-title">المناظرة</h2><p id="debate-prompt"></p><pre dir="ltr"><code id="debate-code"></code></pre>
+          <form id="debate-form">
+            <fieldset id="debate-choice" class="choice-group" aria-describedby="debate-feedback">
+              <legend>اختر الرد الذي يدحض الحجة.</legend>
+              <div id="debate-options" class="choice-grid"></div>
+            </fieldset>
+            <button id="check-debate" type="submit">تحقّق من حجّتي</button>
+            <p id="debate-feedback" class="feedback" role="status"></p>
+          </form>
+        </section>
+        <section id="ifada-panel" class="exercise" aria-labelledby="ifada-title">
+          <h2 id="ifada-title">الإفادة</h2>
+          <p>يبدأ العدّاد من ١٠ ويستمر ما دام <code dir="ltr">i &gt;= 2</code>، وينقص ٣ بعد كل دورة بتحديث <code dir="ltr">i -= 3</code>. ما القيم التي ينفّذ جسم الحلقة عندها؟</p>
+          <form id="ifada-form">
+            <label>القيم بالترتيب، مفصولة بفواصل <input id="ifada-values" type="text" maxlength="32" required aria-describedby="ifada-feedback"></label>
+            <button id="check-ifada" type="submit">تحقّق من الإفادة</button>
+            <p id="ifada-feedback" class="feedback" role="status"></p>
+          </form>
+        </section>
+        <button id="debate-continue" class="primary" type="button" disabled>إلى مسألة النقل ←</button>
+      </section>
+
+      <section data-card="8" class="step-card" hidden aria-labelledby="step-title-8">
+        <h1 id="step-title-8" tabindex="-1">مسألة النقل والسيادة الكاملة</h1>
+        <p class="lock-badge">🔒 التلميحات مُغلقة تلقائياً</p>
+        <p id="transfer-intro" class="intro">تدّخر ١٠ ريالات في الشهر الأول. وفي كل شهر جديد تزيد مبلغ الشهر السابق ١٠ ريالات (١٠، ثم ٢٠، ثم ٣٠…) لمدة ٥ أشهر.</p>
+        <p id="transfer-loop-rule">يبدأ عدّاد الشهر من ١. يُفحص الشرط <code dir="ltr">i &lt;= 5</code> قبل كل دورة، ويزيد العدّاد واحدًا بعد جمع ادّخار الشهر.</p>
+        <form id="transfer-form" aria-describedby="transfer-intro transfer-loop-rule">
+          <div class="form-grid">
+            <label>المجموع النهائي بالريال <input id="transfer-value" inputmode="numeric" required maxlength="12"></label>
+            <label>قيمة العدّاد عند فشل شرط الاستمرار لأول مرة <input id="transfer-counter" inputmode="numeric" required maxlength="12"></label>
+          </div>
+          <p id="transfer-feedback" class="feedback" role="status"></p>
+          <button id="finish-btn" class="primary" type="submit">تحقّق وافتح مِرآةُ المَسير ←</button>
+        </form>
+        <div id="completion" class="completion" hidden><h2>اكتمل المسير</h2><p id="retention-date"></p><button id="mirror-finish" type="button">افتح مِرآةُ المَسير</button></div>
+      </section>
+
+      <div class="step-tools"><button id="step-voice" type="button">🔊 استمع للخطوة</button><button id="btn-did-not-understand" type="button">لم أفهم هذه النقطة</button><button id="ack-understanding" class="primary" type="button" hidden>اتّضحت الفكرة، أستطيع المتابعة</button><button id="back-step" class="quiet" type="button" hidden>الخطوة السابقة</button></div>
+    </main>
   </div>
 
-  <!-- JavaScript Controls & State Logic -->
-  <script>
-    let currentSlide = 1;
-    const totalSlides = 6;
+  <button id="mentor-toggle" class="mentor-toggle primary" type="button" aria-controls="mentor-panel" aria-expanded="false" hidden>المرافق الذكي ✨</button>
+  <section id="mentor-panel" class="mentor-panel" aria-labelledby="mentor-title" hidden>
+    <header><div><h2 id="mentor-title">المرافق الذكي</h2><p id="mentor-mode" class="caption"></p></div><div class="action-row"><button id="mentor-settings-btn" type="button" aria-label="إعدادات المرافق">⚙️</button><button id="mentor-close" type="button" aria-label="إغلاق المرافق">×</button></div></header>
+    <div id="mentor-styles" class="mentor-styles" aria-label="أسلوب التعلّم">
+      <button type="button" data-style="lesson" aria-pressed="true">حلقة العلم</button><button type="button" data-style="debate" aria-pressed="false">المناظرة</button><button type="button" data-style="ifada" aria-pressed="false">الإفادة</button>
+    </div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0"></div>
+    <p id="mentor-typing" class="typing" role="status" hidden>المرافق يتأمل سؤالك...</p>
+    <div class="mentor-actions"><button id="mentor-hint" class="quiet" type="button" disabled>🔒 التلميح بعد المحاولة الأولى</button><button id="mentor-listen" class="quiet" type="button" disabled>🔊 اسمع الرد</button></div>
+    <form id="mentor-form" class="chat-form"><input id="mentor-input" aria-label="سؤالك للمرافق" placeholder="اسأل عمّا أشكل عليك…" maxlength="800" required autocomplete="off"><button id="mentor-send" class="primary" type="submit">أرسل</button></form>
+  </section>
 
-    // Team Voting Simulation State
-    const votes = {
-      discrete: 5,
-      algo: 3,
-      calc: 1
-    };
+  <dialog id="mentor-settings" aria-labelledby="mentor-settings-title">
+    <form id="mentor-settings-form">
+      <div class="dialog-heading"><h2 id="mentor-settings-title">إعدادات المرافق</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+      <p>يعمل المرافق افتراضيًا عبر وسيط مقاليد دون الحاجة إلى مفتاح.</p>
+      <details id="mentor-advanced-settings" class="mentor-advanced-settings">
+        <summary>إعدادات متقدمة (للمطورين)</summary>
+        <label>المزوّد <select id="api-provider"><option value="proxy">وسيط مقاليد (OpenRouter)</option><option value="openrouter">OpenRouter</option><option value="groq">Groq</option><option value="openai">OpenAI</option></select></label>
+        <label id="api-key-label" hidden>مفتاح واجهة البرمجة <input id="api-key" type="password" maxlength="512" autocomplete="off" spellcheck="false" aria-describedby="api-key-scope api-key-note"><small id="api-key-note"></small></label>
+        <p id="api-key-scope">يُحفظ مفتاحك في جلسة هذا التبويب ويزول بإغلاقه. يتلقّى المزوّد المحدّد سؤالك ورسائل المتابعة عند تفعيل الاتصال.</p>
+      </details>
+      <p id="api-feedback" class="feedback" role="status"></p>
+      <div class="action-row"><button class="primary" type="submit">حفظ الإعدادات</button><button id="reset-api" type="button">حذف المفتاح والعودة إلى الوسيط</button></div>
+    </form>
+  </dialog>
 
-    // Speaker Notes for each slide
-    const slideNotes = {
-      1: `
-        <h5 class="font-bold text-amber-400 mb-1">الافتتاحية وتثبيت الهوية:</h5>
-        <p>• ابدئي بشرح اسم "مَقاليد" وفلسفة المفاتيح: "نحن هنا لنصنع مفاتيح للعقول العربية وليس مجرد إجابات معلبة".</p>
-        <p>• ذكّري الفريق بأن هاكاثون شراع يحب المشاريع ذات العمق الإنساني والمربوطة بالهوية واللغة.</p>
-      `,
-      2: `
-        <h5 class="font-bold text-rose-400 mb-1">نقاش المشكلة الكبرى:</h5>
-        <p>• اسألي الفريق: هل واجهتم زملاء يعتمدون كلياً على ChatGPT ولا يستطيعون حل مسألة في قاعة الامتحان؟</p>
-        <p>• التركيز على أن المشكلة تمس العالم العربي كله وتسهم في زيادة بطالة الخريجين غير المؤهلين للمستقبل.</p>
-      `,
-      3: `
-        <h5 class="font-bold text-cyan-400 mb-1">حسم الفئة المستهدفة:</h5>
-        <p>• وضحي للفريق لماذا استبعدنا طلاب المدارس (السوق مزدحم وتطبيقات الأطفال كثيرة).</p>
-        <p>• طلاب السنة الأولى الجامعية هم الأشد حاجة والأعلى معاناة، والجامعات هي العميل الأقدر على الدفع والشراء.</p>
-      `,
-      4: `
-        <h5 class="font-bold text-amber-400 mb-1">إدارة التصويت لاختيار المادة:</h5>
-        <p>• افتحي المجال لكل عضو ليدلي بصوته بالضغط على البطاقة أمامه.</p>
-        <p>• توضيح نقطة حاسمة: مادة المنطق الرياضي ممتازة لأن صحة الخطوة فيها قطعية (True/False)، وبالتالي يسهل برمجتها دون أي أخطاء في الهاكاثون.</p>
-      `,
-      5: `
-        <h5 class="font-bold text-emerald-400 mb-1">نقاش الحل الذكي وتجنب التشتت:</h5>
-        <p>• حذّري من فخ بناء منصة عامة ضخمة؛ لجان الهاكاثون تبحث عن "إثبات مفهوم عميق ومبهر" (Vertical Slice) لدرس واحد متقن.</p>
-        <p>• السبورة التفاعلية الصامتة ومؤشر الاستقلالية هما الميزتان التنافسيتان اللتان سنفوز بهما.</p>
-      `,
-      6: `
-        <h5 class="font-bold text-purple-400 mb-1">توزيع المهام الفعلي:</h5>
-        <p>• الاتفاق النهائي: اعتماد مسألة برهان بالاستقراء الرياضي.</p>
-        <p>• من يتولى كتابة الأسئلة والتلميحات السقراطية؟ ومن يبرمج الواجهة؟ ومن يتولى تدريب الإلقاء والعرض؟</p>
-      `
-    };
+  <dialog id="parking-dialog" aria-labelledby="parking-title">
+    <div class="dialog-heading"><h2 id="parking-title">دفتر الخواطر</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <form id="parking-form"><label>خاطرة أعود إليها لاحقًا <input id="parking-input" required maxlength="180"></label><button class="primary" type="submit">احفظ الخاطرة</button></form>
+    <ul id="parking-list" class="note-list"></ul>
+  </dialog>
 
-    function updateSlideUI() {
-      // Hide all slides
-      for (let i = 1; i <= totalSlides; i++) {
-        const slide = document.getElementById(`slide-${i}`);
-        if (slide) slide.classList.add('hidden');
-      }
+  <dialog id="mirror-dialog" aria-labelledby="mirror-title">
+    <div class="dialog-heading"><h2 id="mirror-title">مِرآةُ المَسير</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <p id="mirror-preview-note" class="caption" hidden>هذه بيانات عرض توضيحية للمحكّم.</p>
+    <h3 id="mirror-data-title">البيانات المقاسة فعلياً</h3><dl id="mirror-data" class="note-list"></dl>
+    <h3>التوصية المقترحة</h3><p id="mirror-advice"></p>
+    <div class="action-row"><button id="export-data" type="button">تصدير كودي وسجلّي (JSON)</button><button id="delete-data" class="danger" type="button">حذف بياناتي بالكامل</button><button id="mirror-retention-btn" type="button" hidden>ابدأ اختبار الاستبقاء</button></div>
+    <div id="delete-confirmation" class="exercise" hidden><p>سيُحذف سجل الرحلات والكود والخاطرات ومفتاح المزوّد من هذا المتصفح. يبقى ملخّص التقدّم المُرسل إلى صفّك ظاهرًا للمدرّس.</p><div class="action-row"><button id="confirm-delete" class="danger" type="button">أكّد الحذف</button><button id="cancel-delete" type="button">إلغاء</button></div><p id="delete-feedback" class="feedback" role="status"></p></div>
+  </dialog>
 
-      // Show current slide
-      const activeSlide = document.getElementById(`slide-${currentSlide}`);
-      if (activeSlide) activeSlide.classList.remove('hidden');
+  <dialog id="retention-dialog" aria-labelledby="retention-title">
+    <div class="dialog-heading"><h2 id="retention-title">اختبار الاستبقاء</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <p id="retention-intro">تدّخر ليان ٢٠ ريالًا في الأسبوع الأول، ثم تدّخر كل أسبوع أقلّ من سابقه بثلاثة ريالات. يستمر الادّخار ٤ أسابيع.</p>
+    <p id="retention-loop-rule">يبدأ عدّاد الأسبوع من ١، ويُفحص الشرط <code dir="ltr">i &lt;= 4</code> قبل كل دورة. يزيد العدّاد واحدًا بعد جمع ادّخار الأسبوع.</p>
+    <form id="retention-form" aria-describedby="retention-intro retention-loop-rule">
+      <label>ما المجموع بعد أربعة أسابيع؟ <input id="retention-value" inputmode="numeric" maxlength="12" required></label>
+      <label>ما قيمة العدّاد عند فشل شرط الاستمرار لأول مرة؟ <input id="retention-condition" inputmode="numeric" maxlength="12" required></label>
+      <p id="retention-feedback" class="feedback" role="status"></p>
+      <button id="retention-submit" class="primary" type="submit">سجّل إجابتي</button>
+    </form>
+  </dialog>
+  <dialog id="diwan" aria-labelledby="diwan-title">
+    <div class="dialog-heading"><h2 id="diwan-title">ديوان الدكتور والمحكّم</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <p>سجلات هذا المتصفح مع ثلاث رحلات نموذجية للمراجعة.</p>
+    <div class="action-row diwan-preview-actions">
+      <button id="judge-preview-btn" type="button">وضع معاينة المحكّم (فتح جميع الخطوات ومرآة المسير)</button>
+    </div>
+    <div id="diwan-records"></div>
+    <div class="action-row"><button id="simulate-retention" class="primary" type="button">محاكاة مرور 3 أيام</button><button id="diwan-export" type="button">تنزيل سجلات الديوان المحلية</button></div><p id="diwan-feedback" class="feedback" role="status"></p>
+  </dialog>
 
-      // Update counters
-      document.getElementById('currentSlideNum').innerText = currentSlide;
+  <dialog id="teacher-dialog" class="classroom-dialog" aria-labelledby="teacher-title">
+    <div class="dialog-heading"><h2 id="teacher-title">صفوفي</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <form id="teacher-create-form">
+      <label for="classroom-name">اسم الصف</label>
+      <div class="classroom-form-row">
+        <input id="classroom-name" maxlength="80" required autocomplete="off" placeholder="أول ثانوي أ">
+        <button class="primary" type="submit">إنشاء صف</button>
+      </div>
+    </form>
+    <p id="teacher-feedback" class="feedback" role="status"></p>
+    <div class="teacher-workspace">
+      <section aria-labelledby="teacher-classes-title">
+        <h3 id="teacher-classes-title">الصفوف</h3>
+        <div id="teacher-classes" class="teacher-classes"></div>
+      </section>
+      <section id="teacher-roster" aria-labelledby="teacher-roster-title" hidden>
+        <h3 id="teacher-roster-title"></h3>
+        <p class="teacher-code">رمز الانضمام <bdi id="teacher-class-code" dir="ltr"></bdi></p>
+        <label for="teacher-invite-url">رابط الانضمام</label>
+        <div class="classroom-form-row">
+          <input id="teacher-invite-url" type="url" readonly dir="ltr" aria-label="رابط الانضمام">
+          <button id="teacher-copy-invite" type="button">نسخ الرابط</button>
+        </div>
+        <div class="teacher-roster-heading">
+          <p id="teacher-roster-summary"></p><button id="teacher-refresh" type="button">تحديث</button>
+        </div>
+        <p id="teacher-roster-empty" class="caption" hidden>بانتظار انضمام الطلاب بالرمز.</p>
+        <div class="teacher-table-wrap">
+          <table class="teacher-table">
+            <caption class="classroom-sr-only">تقدّم الطلاب في خطوات الدرس</caption>
+            <thead><tr><th scope="col">الطالب</th><th scope="col">التقدّم</th></tr></thead>
+            <tbody id="teacher-students"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </dialog>
 
-      // Update Dots
-      const dotsContainer = document.getElementById('dotsContainer');
-      const dots = dotsContainer.children;
-      for (let i = 0; i < dots.length; i++) {
-        if (i + 1 === currentSlide) {
-          dots[i].className = "w-3 h-3 rounded-full bg-amber-500 transition-all";
-        } else {
-          dots[i].className = "w-2.5 h-2.5 rounded-full bg-slate-700 transition-all";
-        }
-      }
+  <dialog id="student-join-dialog" class="classroom-dialog classroom-student" aria-labelledby="student-join-title">
+    <div class="dialog-heading"><h2 id="student-join-title">انضم إلى صف</h2><button data-close type="button" aria-label="إغلاق">×</button></div>
+    <form id="student-join-form" aria-describedby="student-join-scope">
+      <label>رمز الانضمام <input id="join-code" type="text" dir="ltr" required maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MAQ-"></label>
+      <label>اسمك المستعار <input id="join-nickname" maxlength="40" required autocomplete="off"></label>
+      <p id="student-join-scope" class="caption">يظهر للمدرّس اسمك المستعار والخطوات التي بلغتَها وحالة الإكمال.</p>
+      <button class="primary" type="submit">انضم وابدأ الدرس</button>
+    </form>
+    <p id="student-feedback" class="feedback" role="status"></p>
+    <section id="student-classrooms" aria-labelledby="student-classes-title" hidden>
+      <h3 id="student-classes-title">صفوفك</h3>
+      <div id="student-class-list" class="teacher-classes"></div>
+    </section>
+  </dialog>
 
-      // Update Prev / Next buttons state
-      document.getElementById('prevBtn').disabled = currentSlide === 1;
-      const nextBtn = document.getElementById('nextBtn');
-      if (currentSlide === totalSlides) {
-        nextBtn.innerHTML = `<span>جاهزون للانطلاق</span> <i class="fa-solid fa-flag-checkered"></i>`;
-      } else {
-        nextBtn.innerHTML = `<span>التالي</span> <i class="fa-solid fa-arrow-left"></i>`;
-      }
-
-      // Update notes drawer content
-      document.getElementById('notesContent').innerHTML = slideNotes[currentSlide] || '';
-    }
-
-    function nextSlide() {
-      if (currentSlide < totalSlides) {
-        currentSlide++;
-        updateSlideUI();
-      }
-    }
-
-    function prevSlide() {
-      if (currentSlide > 1) {
-        currentSlide--;
-        updateSlideUI();
-      }
-    }
-
-    function goToSlide(num) {
-      if (num >= 1 && num <= totalSlides) {
-        currentSlide = num;
-        updateSlideUI();
-      }
-    }
-
-    // Keyboard Arrow Controls
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') {
-        nextSlide(); // in RTL, left arrow is forward
-      } else if (e.key === 'ArrowRight') {
-        prevSlide(); // in RTL, right arrow is back
-      }
-    });
-
-    // Touch Swiping Controls for Mobile Phones
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    window.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, false);
-
-    window.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleGesture();
-    }, false);
-
-    function handleGesture() {
-      const threshold = 40;
-      if (touchEndX < touchStartX - threshold) {
-        nextSlide(); // Swiped left -> next slide in RTL
-      }
-      if (touchEndX > touchStartX + threshold) {
-        prevSlide(); // Swiped right -> prev slide in RTL
-      }
-    }
-
-    // Interactive Team Voting Function
-    function castVote(type) {
-      if (votes[type] !== undefined) {
-        votes[type]++;
-        updateVoteStats();
-      }
-    }
-
-    function updateVoteStats() {
-      const total = votes.discrete + votes.algo + votes.calc;
-      
-      const pDiscrete = Math.round((votes.discrete / total) * 100);
-      const pAlgo = Math.round((votes.algo / total) * 100);
-      const pCalc = Math.round((votes.calc / total) * 100);
-
-      document.getElementById('votes-discrete').innerText = votes.discrete;
-      document.getElementById('percent-discrete').innerText = `${pDiscrete}%`;
-      document.getElementById('bar-discrete').style.width = `${pDiscrete}%`;
-
-      document.getElementById('votes-algo').innerText = votes.algo;
-      document.getElementById('percent-algo').innerText = `${pAlgo}%`;
-      document.getElementById('bar-algo').style.width = `${pAlgo}%`;
-
-      document.getElementById('votes-calc').innerText = votes.calc;
-      document.getElementById('percent-calc').innerText = `${pCalc}%`;
-      document.getElementById('bar-calc').style.width = `${pCalc}%`;
-    }
-
-    // Toggle Notes Drawer
-    function toggleNotesDrawer() {
-      const drawer = document.getElementById('notesDrawer');
-      if (drawer.classList.contains('-translate-x-full')) {
-        drawer.classList.remove('-translate-x-full');
-      } else {
-        drawer.classList.add('-translate-x-full');
-      }
-    }
-
-    // Fullscreen Toggle
-    function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      }
-    }
-
-    // Initialize on load
-    document.addEventListener('DOMContentLoaded', () => {
-      updateSlideUI();
-      updateVoteStats();
-    });
-  </script>
-
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>
